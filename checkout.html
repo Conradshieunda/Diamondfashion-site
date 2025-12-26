@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout - Diamond Fashions</title>
+  <meta name="description" content="Secure Checkout - Diamond Fashions" />
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="page page-checkout">
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a class="nav-logo" href="index.html">
+        <img class="logo-img" src="images/logo.png" alt="Diamond Fashions Logo" />
+        <span class="nav-title">Diamond Fashions</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+      <ul class="nav-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="products.html">Products</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+      <a class="cart-btn active" href="checkout.html" aria-label="View shopping cart">
+        🛒 <span class="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="page-header section">
+    <div class="container">
+      <h1>Secure Checkout</h1>
+      <p>Complete your purchase with confidence</p>
+    </div>
+  </header>
+
+  <section class="checkout-content section">
+    <div class="container checkout-grid">
+      <div class="checkout-form-section visible-card">
+        <div id="emptyCartMessage" class="empty-cart-message">
+          <div>
+            <h2>🛒 Your Cart is Empty</h2>
+            <p>Find something you'll love!</p>
+            <a class="btn btn-primary" href="products.html">Start Shopping</a>
+          </div>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" style="display:none">
+          <div class="form-section">
+            <h3 class="section-title small">🛍️ Order Summary & Choose Variants</h3>
+            <div id="orderItems" class="order-items" aria-live="polite"></div>
+
+            <div class="order-totals" style="margin-top:.75rem">
+              <div class="total-row"><span>Subtotal:</span><span id="subtotal">$0.00</span></div>
+              <div class="total-row"><span>Shipping:</span><span id="shipping">$5.99</span></div>
+              <div class="total-row"><span>Tax:</span><span id="tax">$0.00</span></div>
+              <div class="total-row grand-total"><span><strong>Total:</strong></span><span><strong id="grandTotal">$0.00</strong></span></div>
+            </div>
+          </div>
+
+          <!-- Personal information -->
+          <div class="form-section">
+            <h3 class="section-title small">👤 Personal Information</h3>
+            <div class="form-row two">
+              <label>First Name *<input id="firstName" name="firstName" required placeholder="John" /></label>
+              <label>Last Name *<input id="lastName" name="lastName" required placeholder="Doe" /></label>
+            </div>
+
+            <div class="form-row two">
+              <label>Email Address *<input id="checkoutEmail" name="checkoutEmail" type="email" required placeholder="you@example.com" /></label>
+              <label>Phone Number *<input id="phone" name="phone" type="tel" required placeholder="+2547XXXXXXXX" /></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title small">🏠 Shipping Address</h3>
+
+            <label>Street Address *<input id="address" name="address" required placeholder="123 Example Street" /></label>
+            <label>Apartment/Suite (Optional)<input id="apartment" name="apartment" placeholder="Apartment, suite, unit (optional)" /></label>
+
+            <div class="form-row two">
+              <label>City *<input id="city" name="city" required placeholder="Nairobi" /></label>
+              <label>State/Province *<input id="state" name="state" required placeholder="County/State" /></label>
+            </div>
+
+            <div class="form-row two">
+              <label>ZIP/Postal Code *<input id="zipCode" name="zipCode" required placeholder="Postal code" /></label>
+              <label>Country *<select id="country" name="country" required><option value="">Select Country</option><option value="KE">Kenya</option><option value="US">United States</option><option value="UK">United Kingdom</option></select></label>
+            </div>
+          </div>
+
+          <!-- Payment (icons styled) -->
+          <div class="form-section">
+            <h3 class="section-title small">💳 Payment Method</h3>
+
+            <div class="payment-methods" role="tablist" aria-label="Payment methods">
+              <div class="payment-option selected" id="cardOption" data-method="card" role="tab" tabindex="0" aria-selected="true">
+                <img src="images/card-icon.png" alt="Card" />
+                <div><strong>Card</strong><small style="display:block;color:var(--muted)">Visa, Mastercard, Amex</small></div>
+              </div>
+
+              <div class="payment-option" id="paypalOption" data-method="paypal" role="tab" tabindex="0" aria-selected="false">
+                <img src="images/paypal-icon.png" alt="PayPal" />
+                <div><strong>PayPal</strong><small style="display:block;color:var(--muted)">Proceed to PayPal</small></div>
+              </div>
+
+              <div class="payment-option" id="mpesaOption" data-method="mpesa" role="tab" tabindex="0" aria-selected="false">
+                <img src="images/mpesa-icon.png" alt="M-Pesa" />
+                <div><strong>M-Pesa</strong><small style="display:block;color:var(--muted)">M-Pesa Payment</small></div>
+              </div>
+            </div>
+
+            <!-- Card details - shown by default -->
+            <div class="payment-details active" id="cardDetails">
+              <h4>Card Details</h4>
+              <div class="form-row three">
+                <label>Card Number *<input id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" /></label>
+                <label>Expiry Date *<input id="expiryDate" maxlength="5" placeholder="MM/YY" /></label>
+                <label>CVV *<input id="cvv" maxlength="4" placeholder="123" /></label>
+              </div>
+              <label>Name on Card *<input id="cardName" placeholder="Full name as on card" /></label>
+            </div>
+
+            <!-- PayPal details - hidden by default -->
+            <div class="payment-details" id="paypalDetails">
+              <h4>PayPal Payment</h4>
+              <p>You will be redirected to PayPal to complete your payment securely.</p>
+              <p style="color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0;">Click "Complete Order Securely" to proceed to PayPal.</p>
+              <a id="paypalLink" class="btn btn-outline" href="https://www.paypal.com/donate/?hosted_button_id=FY56NAARMPLJ2" target="_blank" rel="noopener">Proceed to PayPal</a>
+            </div>
+
+            <!-- M-Pesa details - hidden by default -->
+            <div class="payment-details" id="mpesaDetails">
+              <h4>M-Pesa Payment</h4>
+              <div class="form-row two">
+                <label>Phone Number *<input id="mpesaPhone" placeholder="07XX XXX XXX" /></label>
+                <div style="align-self:end">
+                  <button type="button" id="mpesaRequestBtn" class="btn btn-primary">Request Payment</button>
+                </div>
+              </div>
+
+              <div id="mpesaInstructions" style="display:none;margin-top:.75rem;padding:.8rem;border-radius:8px;background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.2)">
+                <p><strong>✅ Payment Request Sent!</strong></p>
+                <p>Check your phone for an M-Pesa prompt. Enter your PIN to complete the payment.</p>
+                <p><strong>Paybill:</strong> 123456 • <strong>Account:</strong> DIAMOND-<span id="orderRef"></span></p>
+              </div>
+
+              <div id="mpesaConversion" class="mpesa-conversion" style="margin-top:.6rem">
+                <p><strong>💱 Currency Conversion</strong></p>
+                <p>Total in USD: <span id="usdTotal" class="conversion-usd">$0.00</span></p>
+                <p>Total in KES (1 USD = 125 KES): <span id="mpesaTotal" class="conversion-kes">Ksh 0.00</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section" style="margin-top:.6rem">
+            <label class="checkbox-label" style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input id="newsletter" name="newsletter" type="checkbox" checked style="width:auto;" />
+              <span>Subscribe for updates and offers</span>
+            </label>
+            <label class="checkbox-label" style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;margin-top:.5rem">
+              <input id="terms" name="terms" type="checkbox" required style="width:auto;" />
+              <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a> *</span>
+            </label>
+          </div>
+
+          <div style="margin-top:.6rem">
+            <button id="completeOrderBtn" type="submit" class="btn btn-primary btn-large">Complete Order Securely</button>
+            <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:.5rem">
+              🔒 Secure checkout • Your payment information is encrypted
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="checkout-summary visible-card">
+        <div class="summary-card">
+          <h3 class="footer-heading">Order Summary</h3>
+          <div id="summaryItems" class="summary-items"></div>
+
+          <div class="summary-totals" style="margin-top:.75rem">
+            <div class="total-row"><span>Subtotal:</span><span id="summarySubtotal">$0.00</span></div>
+            <div class="total-row"><span>Shipping:</span><span id="summaryShipping">$5.99</span></div>
+            <div class="total-row"><span>Tax:</span><span id="summaryTax">$0.00</span></div>
+            <div class="total-row grand-total"><span><strong>Total:</strong></span><span><strong id="summaryGrandTotal">$0.00</strong></span></div>
+          </div>
+        </div>
+
+        <div class="trust-badges" style="margin-top:.75rem;display:grid;gap:.5rem">
+          <div class="trust-badge" style="display:flex;gap:.5rem;align-items:center">
+            <span class="trust-icon">🔒</span>
+            <div><strong>Secure</strong><div class="trust-desc">Encrypted payments & PCI compliant</div></div>
+          </div>
+          <div class="trust-badge" style="display:flex;gap:.5rem;align-items:center">
+            <span class="trust-icon">🚚</span>
+            <div><strong>Timely delivery</strong><div class="trust-desc">Fast shipping & reliable carriers</div></div>
+          </div>
+          <div class="trust-badge" style="display:flex;gap:.5rem;align-items:center">
+            <span class="trust-icon">↩️</span>
+            <div><strong>30-day returns</strong><div class="trust-desc">Hassle-free returns policy</div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="footer footer-dark">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="Diamond Fashions Logo" class="logo-img" />
+        <div>
+          <h3 class="footer-heading">Diamond Fashions</h3>
+          <p class="footer-tagline">Affordable, durable fashion — crafted with care.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <ul>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <p>📧 conradalumasi90@gmail.com</p>
+        <p>📞 (+254) 743-991-304</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Diamond Fashions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/payment.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

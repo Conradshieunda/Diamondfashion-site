@@ -1,0 +1,395 @@
+/* Mobile navbar (restores compact mobile menu while keeping desktop layout intact) */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+  
+  /* Convert horizontal menu to a full-screen panel on mobile */
+  .nav-menu {
+    position: fixed;
+    top: var(--nav-height);
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - var(--nav-height));
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 0.5rem;
+    transition: left 0.28s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .nav-menu.active {
+    left: 0;
+  }
+  
+  .nav-menu li {
+    width: 100%;
+    list-style: none;
+  }
+  
+  .nav-link {
+    display: block;
+    padding: 0.75rem;
+    text-align: left;
+    border-radius: 8px;
+    color: var(--text);
+  }
+  
+  .nav-title {
+    font-size: 0.95rem;
+  }
+  
+  /* Improve spacing and stacking for hero on mobile */
+  .hero-with-bg h1 {
+    font-size: 1.75rem;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+  
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Ensure products display at least 2 columns on smaller mobile devices */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+  
+  /* Adjust product card for 2-column layout */
+  .product-card {
+    padding: 0.75rem;
+  }
+  
+  .product-card h4 {
+    font-size: 0.95rem;
+  }
+  
+  .product-card .price {
+    font-size: 0.9rem;
+  }
+  
+  .product-card .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  /* Footer adjustments for mobile */
+  .footer {
+    padding: 0.75rem 0;
+  }
+  
+  .footer-content {
+    gap: 1rem;
+  }
+  
+  .footer-heading {
+    font-size: 0.95rem;
+  }
+  
+  .footer-tagline {
+    font-size: 0.8rem;
+  }
+  
+  .footer-links a,
+  .footer-contact p {
+    font-size: 0.8rem;
+  }
+  
+  .footer-bottom {
+    font-size: 0.75rem;
+    padding-top: 0.5rem;
+  }
+  
+  /* Testimonial adjustments for mobile */
+  .testimonial-slider {
+    padding: 1rem;
+  }
+  
+  .testimonial-card {
+    min-height: 220px;
+    padding: 0 0.25rem;
+  }
+  
+  .testimonial-avatar {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .testimonial-author {
+    font-size: 1rem;
+  }
+  
+  .testimonial-text {
+    font-size: 0.9rem;
+  }
+  
+  .testimonial-nav {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .testimonial-card {
+    min-height: 240px;
+  }
+  
+  /* Footer adjustments for tablet */
+  .footer {
+    padding: 1rem 0;
+  }
+  
+  .footer-content {
+    gap: 1.25rem;
+  }
+}
+
+/* Small mobile - Enhanced for 2-column product layout */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+  
+  .hero-with-bg h1 {
+    font-size: 1.5rem;
+  }
+  
+  .hero-with-bg p {
+    font-size: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.25rem;
+  }
+  
+  /* Products grid - Force 2 columns even on very small screens */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .product-card {
+    padding: 0.6rem;
+    gap: 0.5rem;
+  }
+  
+  .product-card h4 {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+  
+  .product-card .description {
+    font-size: 0.8rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.3;
+  }
+  
+  .product-card .price {
+    font-size: 0.85rem;
+  }
+  
+  .product-card .btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  
+  .product-tags span {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+  }
+  
+  .checkout-form-section,
+  .checkout-summary {
+    padding: 0.85rem;
+  }
+  
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Footer adjustments for small mobile */
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .footer-brand {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .footer-links ul {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .footer-contact {
+    text-align: center;
+  }
+  
+  .footer-contact p {
+    justify-content: center;
+  }
+  
+  /* Testimonial adjustments for small mobile */
+  .testimonial-slider {
+    padding: 0.75rem;
+  }
+  
+  .testimonial-card {
+    min-height: 200px;
+  }
+  
+  .testimonial-avatar {
+    width: 55px !important;
+    height: 55px !important;
+    margin-bottom: 0.75rem;
+  }
+  
+  .testimonial-text {
+    font-size: 0.85rem;
+  }
+  
+  .testimonial-nav {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+  
+  .testimonial-nav.left {
+    left: 5px;
+  }
+  
+  .testimonial-nav.right {
+    right: 5px;
+  }
+}
+
+/* Extra small devices (phones under 360px) */
+@media (max-width: 360px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  
+  .product-card {
+    padding: 0.5rem;
+  }
+  
+  .product-card h4 {
+    font-size: 0.85rem;
+  }
+  
+  .product-card .btn {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .container {
+    padding: 0 0.5rem;
+  }
+  
+  /* Footer adjustments for extra small screens */
+  .footer {
+    padding: 0.5rem 0;
+  }
+  
+  .footer-links ul {
+    gap: 0.75rem;
+  }
+  
+  .footer-links a {
+    font-size: 0.75rem;
+  }
+  
+  .footer-contact p {
+    font-size: 0.75rem;
+  }
+  
+  .footer-bottom {
+    font-size: 0.7rem;
+  }
+  
+  .testimonial-slider {
+    padding: 0.5rem;
+  }
+  
+  .testimonial-card {
+    min-height: 180px;
+  }
+  
+  .testimonial-avatar {
+    width: 50px !important;
+    height: 50px !important;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1400px) {
+  :root {
+    --max-width: 1320px;
+  }
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Enhance testimonial images on high DPI screens */
+  .testimonial-avatar {
+    border-width: 2px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer,
+  .btn {
+    display: none !important;
+  }
+  
+  body {
+    padding-top: 0;
+    color: #000;
+    background: #fff;
+  }
+  
+  .container {
+    max-width: 100%;
+  }
+}
